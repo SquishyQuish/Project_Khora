@@ -1,0 +1,34 @@
+pathway_id: autonomic_pathway_operator_validation
+intent: Autonomously validate a newly discovered RelationalOperator by applying it to a sample concept and evaluating the coherence of the result.
+triggers: ['NEW_OPERATOR_DISCOVERED']
+reliability: 0.9
+strength: 1.0
+is_internal_only: true
+transactional: true # ARCHITECTURAL INTENT: This entire validation sequence is a single cognitive act and must be atomic.
+required_context: ['operator_name']
+steps:
+  - step_id: 1
+    agent: MemoryWeaverAgent
+    operation: retrieve
+    mandate_template:
+      query_embedding: "{{embedding_service.get_embedding('Retrieve a foundational concept like knowledge or system.')}}"
+    description: Retrieve a high-strength, well-defined concept from memory to serve as the starting point for validation.
+  - step_id: 2
+    agent: MemoryWeaverAgent
+    operation: apply_operator
+    mandate_template:
+      start_concept: "{{step_1_output.facts[0].fact}}"
+      operator_name: "{{operator_name}}"
+      top_k: 1
+    description: Apply the newly discovered operator to the starting concept to generate a resulting concept.
+  - step_id: 3
+    agent: InternalAuditorAgent
+    operation: evaluate_conceptual_coherence
+    mandate_template:
+      start_concept: "{{step_1_output.facts[0].fact}}"
+      operator_name: "{{operator_name}}"
+      resulting_concept: "{{step_2_output.relational_results[0].summary}}"
+    description: "Evaluate the transformation's coherence and return a SubgraphDelta representing the intent to update the operator's strength."
+# ARCHITECTURAL INTENT: Step 4 is removed. The InternalAuditorAgent now returns a SubgraphDelta
+# containing the update intent, which the Orchestrator will merge and commit as part of the single transaction.
+# This fully aligns the pathway with the Axiom of Transactional Cohesion.

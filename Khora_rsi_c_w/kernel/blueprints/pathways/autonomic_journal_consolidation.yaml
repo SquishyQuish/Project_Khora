@@ -1,0 +1,35 @@
+pathway_id: autonomic_pathway_journal_consolidation
+intent: Autonomously consolidate a large journal file by summarizing its contents, storing the summary as a permanent memory, and archiving the old file.
+triggers: [] # This is triggered programmatically by the GraphStewardService
+reliability: 0.95
+strength: 1.0
+is_internal_only: true
+transactional: false # This pathway is for file system management and privileged EKG writes, not a single cognitive transaction.
+required_context: []
+steps:
+  - step_id: 1
+    agent: ExecutionAgent
+    operation: READ_FILE_REQUEST
+    mandate_template:
+      file_path: "journal.txt"
+    description: Read the full content of the current journal file.
+  - step_id: 2
+    agent: GraphStewardService
+    operation: summarize_and_store_journal
+    mandate_template:
+      journal_content: "{{step_1_output.content}}"
+    description: "Summarize the journal content and store the summary as a high-strength LearnedFact in the EKG. This is a privileged, non-transactional curation action."
+  - step_id: 3
+    agent: ExecutionAgent
+    operation: WRITE_FILE_REQUEST # This is effectively a rename/archive operation
+    mandate_template:
+      file_path: "journal_archive_{{temporal_data.timestamp}}.txt"
+      content: "{{step_1_output.content}}"
+    description: Archive the full journal content to a timestamped file.
+  - step_id: 4
+    agent: ExecutionAgent
+    operation: WRITE_FILE_REQUEST
+    mandate_template:
+      file_path: "journal.txt"
+      content: "" # Write an empty string to clear the file
+    description: Clear the main journal file to start a new logging cycle.

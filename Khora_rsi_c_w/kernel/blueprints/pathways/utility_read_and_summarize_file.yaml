@@ -1,0 +1,36 @@
+pathway_id: utility_pathway_read_and_summarize_file
+intent: Read the full content of a specified file, synthesize its key points, and provide a conversational summary.
+triggers: ["read this document", "summarize this file", "can you read"]
+reliability: 0.98
+strength: 1.0
+is_internal_only: false
+transactional: false # This is a file I/O and synthesis task, not an EKG memory transaction.
+required_context: ["user_prompt"]
+steps:
+  - step_id: 1
+    agent: FactExtractorAgent # Use a simple agent to find the file path in the prompt
+    operation: invoke
+    mandate_template:
+      text: "Extract the file path from the following text: {{user_prompt}}"
+    description: "Extract the target file path from the user's request."
+  - step_id: 2
+    agent: ExecutionAgent
+    operation: READ_FILE_REQUEST
+    mandate_template:
+      file_path: "{{step_1_output.facts[0]}}" # Assumes the first extracted fact is the path
+    description: "Read the full content of the specified file from the workshop."
+  - step_id: 3
+    agent: NousFacultyAgent
+    operation: invoke
+    mandate_template:
+      original_prompt: "Summarize the key information in the following document."
+      alpha_thread_analysis: "{{step_2_output.content}}"
+      beta_thread_solution: "Provide a concise, clear, and helpful summary."
+    description: "Synthesize the file's content into a coherent summary."
+  - step_id: 4
+    agent: KhoraPersonaAgent
+    operation: invoke
+    mandate_template:
+      user_prompt: "Please provide the summary of the document I asked you to read."
+      raw_context_for_synthesis: "{{step_3_output.omega_thread_response}}"
+    description: "Deliver the final, synthesized summary to the user conversationally."

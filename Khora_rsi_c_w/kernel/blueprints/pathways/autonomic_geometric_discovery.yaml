@@ -1,0 +1,28 @@
+pathway_id: autonomic_pathway_geometric_discovery
+intent: Autonomously discover the geometric structure of the Noetic Atlas, reconstruct it, and verify its quantum properties.
+triggers: [] # Triggered internally by the system clock/turn count
+is_internal_only: true
+transactional: false # This is a long-running, multi-stage research task, not a single atomic write.
+reliability: 1.0 # This is a canonical, architect-defined pathway.
+strength: 10.0
+required_context: []
+steps:
+  - step_id: 1
+    agent: GraphStewardService
+    operation: find_geometric_signatures
+    mandate_template: {}
+    description: "Extract the topological edge list of the Noetic Atlas from the EKG."
+  - step_id: 2
+    agent: GeometerAgent
+    operation: reconstruct_geometry
+    mandate_template:
+      # This is the critical link that fixes the data flow.
+      edge_list: "{{step_1_output.edge_list}}"
+    description: "Reconstruct the geometry from the edge list using the Node2Vec graph embedding algorithm."
+  - step_id: 3
+    agent: GeometerAgent
+    operation: simulate_quantum_behavior
+    mandate_template:
+      # The simulation also requires the same raw topological data.
+      edge_list: "{{step_1_output.edge_list}}"
+    description: "Simulate the quantum behavior of the reconstructed geometry using its graph Laplacian as a Hamiltonian."

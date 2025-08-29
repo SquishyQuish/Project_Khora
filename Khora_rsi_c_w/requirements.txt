@@ -1,0 +1,38 @@
+# khora_rsi_c_working/requirements.txt
+# Core Framework & Utilities
+pydantic==2.8.2
+python-dotenv==1.0.1
+pydantic-settings==2.3.4  # ADDED: Required by genesis.py for env var loading
+
+# Neo4j Database Driver
+neo4j==5.21.0
+
+# Google Generative AI
+google-generativeai==0.5.4
+
+# ML & NLP Libraries for Memory and Web Agents
+numpy==1.26.4
+spacy==3.7.5
+sentence-transformers==2.7.0
+torch==2.3.1
+torchvision==0.18.1
+datasets==2.20.0
+
+# LlamaIndex Ecosystem for Document Intelligence
+llama-index==0.10.51
+llama-index-llms-gemini==0.1.9
+llama-index-embeddings-huggingface==0.2.0
+llama-index-readers-web==0.1.15
+
+# External Tools
+tavily-python==0.3.3
+beautifulsoup4==4.12.3
+
+scipy
+sentence-transformers
+openai>=1.3.0
+node2vec
+networkx
+pyyaml
+qiskit>=1.1.0
+qiskit-algorithms>=0.3.0

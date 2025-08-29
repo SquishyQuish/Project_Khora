@@ -1,0 +1,94 @@
+# kernel/config.yaml
+# Centralized configuration for the Khora-Prime kernel.
+# This file defines which agents and services are loaded at startup.
+
+services:
+  - class: EmbeddingService
+    name: EmbeddingService
+  - class: EKGInteractionService
+    name: EKGInteractionService
+  - class: EKGSeerService
+    name: EKGSeerService
+  - class: ContextWeaverService
+    name: ContextWeaverService
+  - class: ConversationManager
+    name: ConversationManager
+  - class: ProofManagerService
+    name: ProofManagerService
+  - class: PDSVManager
+    name: PDSVManager
+    gene_id: PDSV_MANAGER_PROMPT
+  - class: RewardCalculator
+    name: RewardCalculator
+  - class: RealityEngine
+    name: RealityEngine
+  - class: PersonaManager
+    name: PersonaManager
+    gene_id: PERSONA_MANAGER_PROMPT
+  - class: ArborSystem
+    name: ArborSystem
+    gene_id: ARBOR_SYSTEM_PROMPT
+  - class: SystemHealthMonitor # The new Guardian service
+    name: SystemHealthMonitor
+    gene_id: SYSTEM_HEALTH_MONITOR_PROMPT
+
+agents:
+  - class: MemoryWeaverAgent
+    name: MemoryWeaverAgent
+    gene_id: MEMORY_WEAVER_AGENT_PROMPT
+  - class: ChronosTriageAgent
+    name: ChronosTriageAgent
+    gene_id: CHRONOS_TRIAGE_AGENT_PROMPT # We will add this prompt later
+  - class: SelfReflectionAgent
+    name: SelfReflectionAgent
+    gene_id: SELF_REFLECTION_AGENT_PROMPT
+  - class: VOSAuditorAgent
+    name: VOSAuditorAgent
+    gene_id: VOS_AUDITOR_AGENT_PROMPT
+  - class: DiagnosticAgent
+    name: DiagnosticAgent
+    gene_id: DIAGNOSTIC_AGENT_PROMPT
+  - class: FactExtractorAgent
+    name: FactExtractorAgent
+    gene_id: FACT_EXTRACTOR_AGENT_PROMPT
+  - class: PatternSynthesizerAgent
+    name: PatternSynthesizerAgent
+    gene_id: PATTERN_SYNTHESIZER_AGENT_PROMPT
+  - class: InternalAuditorAgent
+    name: InternalAuditorAgent
+    gene_id: INTERNAL_AUDITOR_AGENT_PROMPT
+  - class: FactProcessor
+    name: FactProcessor
+    gene_id: FACT_PROCESSOR_PROMPT
+  - class: MemoryConsolidator
+    name: MemoryConsolidator
+    gene_id: MEMORY_CONSOLIDATOR_PROMPT
+# The MemoryCustodianAgent is now the GraphStewardService, a core service.
+# It is instantiated and managed directly in main.py, so it's removed from this config.
+  - class: EventRecorder
+    name: EventRecorder
+    gene_id: EVENT_RECORDER_PROMPT
+  - class: QualiaTransducerAgent
+    name: QualiaTransducerAgent
+    gene_id: QUALIA_TRANSDUCER_AGENT_PROMPT
+  - class: SelfAwarenessAgent
+    name: SelfAwarenessAgent
+    gene_id: SELF_AWARENESS_AGENT_PROMPT
+  - class: DocumentIntelligenceAgent
+    name: DocumentIntelligenceAgent
+    gene_id: DOCUMENT_INTELLIGENCE_AGENT_PROMPT
+  - class: KhoraPersonaAgent
+    name: KhoraPersonaAgent
+    gene_id: KHORA_PERSONA_AGENT_PROMPT
+  - class: NousFacultyAgent
+    name: NousFacultyAgent
+    gene_id: NOUS_FACULTY_AGENT_PROMPT
+  - class: VeritasFacultyAgent
+    name: VeritasFacultyAgent
+    gene_id: VERITAS_FACULTY_AGENT_PROMPT
+  - class: PoiesisFacultyAgent
+    name: PoiesisFacultyAgent
+    gene_id: POIESIS_FACULTY_AGENT_PROMPT
+  - class: GeometerAgent
+    name: GeometerAgent
+    gene_id: GEOMETER_AGENT_PROMPT
